@@ -1413,3 +1413,67 @@ and the source PDFs live only in Drive.
   pages under `## Figure details`. Image-mode translation of long PDFs losing
   early pages is a separate bug.
 - Tests: `tests/test_figures.py`.
+
+## 2026-10-27 — Long image-mode files lost their first pages; now translated in parts
+
+The 89-page Computational Models lecture summary
+(`סיכום הרצאות מודלים חישוביים_1ae1f77df94c1a7d9a564ad2968ffc58_EN.md`, run
+20261021_121116) covered only source pages 54–89. It opened with a
+"[page(s) missing]" notice, and the session's final message said "only 36
+came through". The figure pass found figures on pages 5–52 that the
+translation never mentions.
+
+**Cause.** The Claude Code CLI under the Agent SDK (CLI 2.1.286, SDK 0.2.163)
+strips image and document blocks from a request before sending it. Oldest go
+first, and the model is not told:
+
+- a **count cap**: past 100 media blocks it keeps the newest 80;
+- a **byte cap** on total base64: 24 MiB (32 − 8) on first-party auth, 75 MiB
+  otherwise. A server flag (`tengu_media_byte_cap`) can move it. Once over the
+  cap, it strips down to 10 MiB below it.
+
+The CLI transcript holds all 89 images (35.8 MiB of base64, ~420 KB per
+page). Running the CLI's strip logic on those sizes keeps exactly pages 54–89.
+`max_turns`, compaction and the API's own limits are not involved. A live
+probe, `scripts/probe_image_cap.py`, reproduces it: 60 synthetic pages of
+500 KB each (29.7 MiB) → the model saw P22–P60, as predicted. A message only
+gets a "[media removed: request limit]" stub when nothing else is left in it,
+so the translate prompt's text block hid the loss completely. The CLI also
+recompresses single images above roughly 750 KB, so the probe's pages must
+stay below that size.
+
+**Fix** (`sdk/sessions.py`). `plan_image_parts` splits the rendered pages into
+contiguous parts of at most 16 MiB of base64 and 40 pages. That leaves 8 MiB
+of headroom under the cap, and each part produces about one lecture's worth of
+output. A file that fits in one part runs exactly as before. A longer file
+runs one session per part, in order:
+
+- Part 1 writes the frontmatter and H1. Later parts may not, and they get the
+  heading outline and last 40 lines of the translation so far, so numbering
+  carries on.
+- Each part writes to `<stem>.partK.md` and ends with its own Glossary and
+  Translator Notes. Python joins the bodies, merges the glossaries (rows
+  deduplicated by term) and puts each part's notes under "Pages a–b". It adds
+  a note naming the parts, writes the target, and deletes the part files.
+- If any part refuses, the whole file is refused ("refused: pages a–b: …").
+  Nothing is written, and the usual re-route follows.
+- `translate_file` now returns `(status, [ResultMessage, ...])`.
+  `agent_sdk._translate_and_record` records one ledger row per session and
+  stores the summed cost and tokens in the manifest.
+
+Tests: `tests/test_image_parts.py`. It includes a port of the CLI's strip logic
+and the real page sizes of the affected file. With parts disabled, the
+end-to-end test fails with pages 54–89 only.
+
+**Affected files.** A scan of every vault-session CLI transcript (164 image
+sessions, 2026-10-01 → 10-27) shows only this one file was stripped. The next
+largest, `שדות - חוברת הרצאות 2 (5-9)` (55 pages, 16.7 MiB), stayed under the
+cap; it now gets two parts. No subscription image entry before 10-01 has 30 or
+more pages. The large July entries (`claude-opus-4-8`, up to 41 pages) went
+through the legacy direct-API engine, which this CLI behavior doesn't touch.
+**To re-translate:** the Computational Models summary only. Delete its manifest
+entry (and its `_figures/` crops) so the next run re-offers it.
+
+Open: the figure pass (`core/figures.py`, `sdk/sessions.py`,
+(`LOCATE_PAGES_PER_CALL = 40`) caps parts by count only. 40 pages of ~600 KB
+would pass 24 MiB, so it should use `plan_image_parts` too.

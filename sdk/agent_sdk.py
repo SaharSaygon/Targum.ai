@@ -131,10 +131,10 @@ async def _translate_and_record(ctx, decision, summary):
         custom_subfolder=decision.get("custom_subfolder"),
     )
     mode = decision["mode"]
-    status, result = await sessions.translate_file(
+    status, results = await sessions.translate_file(
         ctx, mode, decision["course_english"], target, CONFIG.model,
         unofficial_solution=bool(decision.get("unofficial_solution")))
-    if result is not None:
+    for result in results:
         _record_session(f"translation_{mode}", result, CONFIG.model)
 
     if status != "saved":
@@ -148,7 +148,8 @@ async def _translate_and_record(ctx, decision, summary):
 
     figures_record = await _figure_pass(ctx, target, mode)
 
-    usage = result.usage or {}
+    # A long image-mode file runs as several sessions; record their sum.
+    usages = [r.usage or {} for r in results]
     vault.record_translation(
         drive_file_id=ctx.file_id,
         drive_filename=ctx.name,
@@ -159,9 +160,9 @@ async def _translate_and_record(ctx, decision, summary):
                    else (decision.get("custom_subfolder") or file_type),
         cost_data={
             "model":         f"subscription:{CONFIG.model}",
-            "cost_usd":      round(result.total_cost_usd or 0.0, 6),
-            "input_tokens":  usage.get("input_tokens", 0),
-            "output_tokens": usage.get("output_tokens", 0),
+            "cost_usd":      round(sum(r.total_cost_usd or 0.0 for r in results), 6),
+            "input_tokens":  sum(u.get("input_tokens", 0) for u in usages),
+            "output_tokens": sum(u.get("output_tokens", 0) for u in usages),
         },
         chosen_mode=mode,
         mode_reasoning=decision["reasoning"],
