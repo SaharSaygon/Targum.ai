@@ -14007,36 +14007,6 @@
     }
   },
   {
-    "drive_file_id": "10LoEul2PZxc85KxShPb7p3Z9eZuKPG6P",
-    "drive_file_name": "סיכום הרצאות מודלים חישוביים_1ae1f77df94c1a7d9a564ad2968ffc58.pdf",
-    "source_content_hash": "sha256:9a248e0cf701d82cc663caf4b12764827497a1987c3a66dcaf475e0e0b1be77f",
-    "md_path": "Computational Models/Lectures/סיכום הרצאות מודלים חישוביים_1ae1f77df94c1a7d9a564ad2968ffc58_EN.md",
-    "course": "Computational Models",
-    "type": "lecture",
-    "translated_at": "2026-10-21T12:22:11Z",
-    "model": "subscription:claude-opus-5-5",
-    "cost_usd": 3.344578,
-    "input_tokens": 10,
-    "output_tokens": 79859,
-    "chosen_mode": "image",
-    "mode_reasoning": "Route: course folder מודלים חישוביים maps to the approved name Computational Models. Parent folder הרצאות and the filename סיכום הרצאות (\"lecture summary\") make this a lecture. It is not a solution file, so no skip rule applies. Mode is image. The file is typed: tokens_per_page is a healthy 209 and bytes_per_token is a moderate 191. But recognizability is only 0.73, and many pages fall to 0.43–0.60. The unrecognized sample shows the fonts are being mis-mapped, not handwriting. Formal-language notation comes out scrambled (e.g. 'w=)EFF<GHIJ', '24={5∈ Σ∗∶|5|:; <=<>}', 'L=;E> ,J=N'J'). So the definitions of alphabets, strings, prefixes and suffixes, and language operations would be garbled in text mode. math_token_fraction is low (0.014) only because the notation isn't recognized as math. The signals stay mixed, so the rule says default to image. Image costs more on 89 pages but gives correct output.",
-    "source_md5": "34ff546ef95e8439a016aff714e015e7",
-    "recognizability": 0.7266,
-    "tokens_per_page": 208.85,
-    "bytes_per_token": 190.66,
-    "math_token_fraction": 0.0138,
-    "max_garbage_run_DIAGNOSTIC": 74,
-    "page_count": 89,
-    "file_size_kb": 3461,
-    "figures": {
-      "status": "done",
-      "pass_version": 1,
-      "at": "2026-10-27T12:05:24Z",
-      "count": 79,
-      "unresolved": 0
-    }
-  },
-  {
     "drive_file_id": "1JQhrsjrFisxJHMoIhM_s5eFmewB03bum",
     "drive_file_name": "לינאריות - 2026 א - דבורא - נקי (שחזור).pdf",
     "source_content_hash": "sha256:96f5b719b5d2e13360ff0fa8c03829273fe8027a20cad5e17aee5f7cbb3f7486",
