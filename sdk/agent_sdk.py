@@ -200,6 +200,14 @@ async def _process_file_once(item, path, summary):
         LOG(f"  already_done: {path} ({prep.get('md_path')})")
         summary["already_done"].append(path)
         return
+    if status == "unsupported":
+        # Decided in code, no session spent. Not recorded and not an error:
+        # the pre-pass re-offers the file next run, so once its format is
+        # supported it translates with no manifest cleanup, and until then it
+        # doesn't mark every run DEGRADED.
+        LOG(f"  UNSUPPORTED (not recorded): {path} — {prep['reason']}")
+        summary["unsupported"].append((item["name"], prep["reason"]))
+        return
     if status == "error":
         raise RuntimeError(f"prepare failed: {prep['reason']}")
     ctx = prep["ctx"]
@@ -264,8 +272,8 @@ async def _process_file_once(item, path, summary):
 
 
 def _empty_summary():
-    return {"saved": [], "skipped": [], "unprocessed": [], "already_done": [],
-            "errors": [], "events": []}
+    return {"saved": [], "skipped": [], "unprocessed": [], "unsupported": [],
+            "already_done": [], "errors": [], "events": []}
 
 
 async def _amain(cfg, root_folder_id, limit=None):
@@ -363,6 +371,8 @@ def main(argv=None):
         *(f"   - {name}: {reason}" for name, reason in summary["skipped"]),
         f"skip-floor (unprocessed, re-offered next run) : {len(summary['unprocessed'])}",
         *(f"   - {name}: {reason}" for name, reason in summary["unprocessed"]),
+        f"unsupported format (re-offered next run) : {len(summary['unsupported'])}",
+        *(f"   - {name}: {reason}" for name, reason in summary["unsupported"]),
         f"already_done (dedup)    : {len(summary['already_done'])}",
         f"unresolved events       : {len(summary['events'])}"
         + ("" if not summary["events"] else " " + str(summary["events"])),

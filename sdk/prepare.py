@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 
 from PIL import Image
 
-from core import dedup, drive, manifest
+from core import dedup, drive, manifest, office
 from core.pdf_mode_detector import _analyze_text, detect_pdf_mode
 
 _SCALAR_SIGNAL_KEYS = (
@@ -54,10 +54,13 @@ class FileContext:
 def sniff_source_kind(data: bytes) -> str:
     """Classify downloaded bytes by content, not by name or Drive mimeType
     (native Google files export to PDF, so the bytes are the ground truth).
-    Unknown binary falls through to "pdf": the PDF path reports zero yield and
-    fails visibly, as it did before non-PDF support existed."""
+    "office" files are converted to PDF before routing. Any other binary is
+    "unsupported": it used to fall through to the PDF path, which failed on
+    every run and was retried forever as a transient error."""
     if b"%PDF-" in data[:1024]:
         return "pdf"
+    if office.is_office(data):
+        return "office"
     try:
         Image.open(io.BytesIO(data)).verify()
         return "image"
@@ -66,8 +69,8 @@ def sniff_source_kind(data: bytes) -> str:
     try:
         text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
-        return "pdf"
-    return "text" if "\x00" not in text else "pdf"
+        return "unsupported"
+    return "text" if "\x00" not in text else "unsupported"
 
 
 def _single_page_signals(size_bytes: int, text: str) -> dict:
@@ -107,6 +110,7 @@ def prepare_file(item: dict) -> dict:
     Returns one of:
       {"status": "ready", "ctx": FileContext}
       {"status": "already_done", ...}   (md5 gate or hash dedup — verbatim verdict)
+      {"status": "unsupported", "reason": ...}  (format can't be translated)
       {"status": "error", "reason": ...}
     Never raises: download/parse/detector failures come back as error dicts so
     the orchestrator can mark the file transient and move on.
@@ -149,8 +153,23 @@ def prepare_file(item: dict) -> dict:
             _refresh_modified_time(entries, file_id, modified_time)
         return verdict
 
-    # 4. extraction signals — the route session's text-vs-image evidence.
+    # 4. source kind. Office files become PDF here, AFTER the hash: dedup and
+    #    the manifest keep the identity of the bytes on Drive, not of a
+    #    conversion that may differ between LibreOffice versions.
     source_kind = sniff_source_kind(pdf_bytes)
+    if source_kind == "unsupported":
+        return {"status": "unsupported",
+                "reason": "not a PDF, image, text or Office file"}
+    if source_kind == "office":
+        try:
+            pdf_bytes = office.to_pdf(pdf_bytes, item["name"])
+        except office.ConversionError as e:
+            return {"status": "unsupported", "reason": str(e)}
+        except Exception as e:  # LibreOffice missing or hung: retry next run
+            return {"status": "error", "reason": f"office conversion failed: {e!r}"}
+        source_kind = "pdf"
+
+    # 5. extraction signals — the route session's text-vs-image evidence.
     source_text = (pdf_bytes.decode("utf-8-sig") if source_kind == "text"
                    else None)
     try:

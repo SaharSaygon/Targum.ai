@@ -39,8 +39,8 @@ class SniffTests(unittest.TestCase):
         data = "﻿old,new\nהרצאה 1.jpg,lec1.jpg\n".encode("utf-8")
         self.assertEqual(sniff_source_kind(data), "text")
 
-    def test_unknown_binary_falls_to_pdf(self):
-        self.assertEqual(sniff_source_kind(b"\x00\xff\xfe\x00garbage"), "pdf")
+    def test_unknown_binary_is_unsupported(self):
+        self.assertEqual(sniff_source_kind(b"\x00\xff\xfe\x00garbage"), "unsupported")
 
 
 class SignalsTests(unittest.TestCase):
