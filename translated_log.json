@@ -16631,5 +16631,28 @@
       "count": 6,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1ShAKIdaDpZMhUUjPLMX6Cv3l_pnuDpCn",
+    "drive_file_name": "PS6 - TestStack.java",
+    "source_content_hash": "sha256:d5be6ff3fab5309a3d8de0b6fedda82b58cfd1044f561b368634dde9f3c2ee05",
+    "md_path": "Systems Programming/Tutorials/PS6 - TestStack_EN.md",
+    "course": "Systems Programming",
+    "type": "tutorial",
+    "translated_at": "2026-10-29T18:49:08Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.167993,
+    "input_tokens": 4,
+    "output_tokens": 902,
+    "chosen_mode": "text",
+    "mode_reasoning": "Course folder תכנות מערכות maps to Systems Programming (approved). The parent folder תרגולים/דוגמאות קוד (tutorials / code examples) and the name PS6 (practice session 6) make this a tutorial code example (a JUnit stack test), so it gets a standard type rather than Reference. The source is plain text, so only text mode is possible; the low recognizability (0.32) comes from Java code tokens, not handwriting.",
+    "source_md5": "ce2531ddcc278ff67ae1a4cb6f960229",
+    "recognizability": 0.322,
+    "tokens_per_page": 59.0,
+    "bytes_per_token": 11.56,
+    "math_token_fraction": 0.0508,
+    "max_garbage_run_DIAGNOSTIC": 9,
+    "page_count": 1,
+    "file_size_kb": 0
   }
 ]
