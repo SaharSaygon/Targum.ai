@@ -77,7 +77,7 @@ class ConversionTests(unittest.TestCase):
 
 
 class UnsupportedBucket(unittest.TestCase):
-    def test_unsupported_is_not_recorded_and_spends_no_session(self):
+    def test_unsupported_is_recorded_and_spends_no_session(self):
         summary = agent_sdk._empty_summary()
         routed = []
 
@@ -85,7 +85,8 @@ class UnsupportedBucket(unittest.TestCase):
             routed.append(a)
 
         saved = (agent_sdk.prepare_file, sessions.route_file, agent_sdk.LOG)
-        agent_sdk.prepare_file = lambda item: {"status": "unsupported", "reason": "zip"}
+        agent_sdk.prepare_file = lambda item: {"status": "unsupported", "reason": "zip",
+                                              "source_hash": "sha256:x", "drive_md5": "m1"}
         sessions.route_file = fake_route
         agent_sdk.LOG = lambda msg: None
         try:
@@ -96,7 +97,10 @@ class UnsupportedBucket(unittest.TestCase):
                 entries = json.loads(log_path.read_text())
         finally:
             agent_sdk.prepare_file, sessions.route_file, agent_sdk.LOG = saved
-        self.assertEqual(entries, [])
+        [e] = entries
+        self.assertEqual((e["drive_file_id"], e["model"], e["source_md5"]),
+                         ("f1", "unsupported", "m1"))
+        self.assertIsNone(e["md_path"])
         self.assertEqual(routed, [])
         self.assertEqual(summary["unsupported"], [("a.zip", "zip")])
         self.assertEqual(summary["errors"], [])

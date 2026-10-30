@@ -201,11 +201,18 @@ async def _process_file_once(item, path, summary):
         summary["already_done"].append(path)
         return
     if status == "unsupported":
-        # Decided in code, no session spent. Not recorded and not an error:
-        # the pre-pass re-offers the file next run, so once its format is
-        # supported it translates with no manifest cleanup, and until then it
-        # doesn't mark every run DEGRADED.
-        LOG(f"  UNSUPPORTED (not recorded): {path} — {prep['reason']}")
+        # Decided in code, no session spent, not an error. Recorded so the
+        # pre-pass drops the file until its bytes or name change or
+        # dedup.FORMATS_VERSION is bumped; unrecorded, it was re-downloaded on
+        # every run and under --limit kept real files out of the worklist.
+        vault.record_unsupported(
+            drive_file_id=item["file_id"],
+            drive_filename=item["name"],
+            source_hash=prep["source_hash"],
+            reason=prep["reason"],
+            source_md5=prep["drive_md5"],
+        )
+        LOG(f"  UNSUPPORTED (recorded): {path} — {prep['reason']}")
         summary["unsupported"].append((item["name"], prep["reason"]))
         return
     if status == "error":
@@ -371,7 +378,7 @@ def main(argv=None):
         *(f"   - {name}: {reason}" for name, reason in summary["skipped"]),
         f"skip-floor (unprocessed, re-offered next run) : {len(summary['unprocessed'])}",
         *(f"   - {name}: {reason}" for name, reason in summary["unprocessed"]),
-        f"unsupported format (re-offered next run) : {len(summary['unsupported'])}",
+        f"unsupported format (recorded)           : {len(summary['unsupported'])}",
         *(f"   - {name}: {reason}" for name, reason in summary["unsupported"]),
         f"already_done (dedup)    : {len(summary['already_done'])}",
         f"unresolved events       : {len(summary['events'])}"

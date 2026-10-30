@@ -67,6 +67,27 @@ def skip_unchanged(entries, drive_file_id, drive_md5, drive_name=None):
     )
 
 
+# Bump whenever sdk.prepare.sniff_source_kind learns a new format: every
+# "unsupported" manifest entry with an older version is re-offered next run.
+FORMATS_VERSION = 1
+
+
+def unsupported_unchanged(entries, drive_file_id, drive_md5, drive_name=None):
+    """Pre-pass gate for files whose format can't be translated. True when the
+    manifest has an "unsupported" entry for these exact bytes (md5) and name,
+    recorded under the current FORMATS_VERSION. Without it an unsupported file
+    is re-downloaded on every run and, under --limit, takes a worklist slot
+    from a real file each time."""
+    entry = find_by_id(entries, drive_file_id)
+    return bool(
+        drive_md5 is not None and entry is not None
+        and entry.get("model") == "unsupported"
+        and entry.get("source_md5") == drive_md5
+        and entry.get("formats_version") == FORMATS_VERSION
+        and not _renamed(entry, drive_name)
+    )
+
+
 def modified_unchanged(entries, drive_file_id, modified_time, drive_name=None):
     """Pre-pass gate for files WITHOUT an md5 (native Google Docs/Sheets/Slides).
 

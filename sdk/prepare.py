@@ -159,12 +159,14 @@ def prepare_file(item: dict) -> dict:
     source_kind = sniff_source_kind(pdf_bytes)
     if source_kind == "unsupported":
         return {"status": "unsupported",
-                "reason": "not a PDF, image, text or Office file"}
+                "reason": "not a PDF, image, text or Office file",
+                "source_hash": source_hash, "drive_md5": drive_md5}
     if source_kind == "office":
         try:
             pdf_bytes = office.to_pdf(pdf_bytes, item["name"])
         except office.ConversionError as e:
-            return {"status": "unsupported", "reason": str(e)}
+            return {"status": "unsupported", "reason": str(e),
+                    "source_hash": source_hash, "drive_md5": drive_md5}
         except Exception as e:  # LibreOffice missing or hung: retry next run
             return {"status": "error", "reason": f"office conversion failed: {e!r}"}
         source_kind = "pdf"

@@ -77,6 +77,8 @@ def diff_tree(files, entries):
             continue   # already translated, bytes unchanged
         if dedup.skip_unchanged(entries, fid, md5, drive_name=f["name"]):
             continue   # deliberately skipped, bytes AND name unchanged
+        if dedup.unsupported_unchanged(entries, fid, md5, drive_name=f["name"]):
+            continue   # format can't be translated (yet), bytes AND name unchanged
         if md5 is None and dedup.modified_unchanged(
                 entries, fid, f.get("modified_time"), drive_name=f["name"]):
             continue   # native Google file, untouched since last handled

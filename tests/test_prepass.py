@@ -41,5 +41,33 @@ class WalkTreeBasePath(unittest.TestCase):
             [])
 
 
+class UnsupportedGate(unittest.TestCase):
+    """Regression for the 2026-10-30 run: ten Systems Programming .zip files
+    were never recorded, so every run re-offered them and --limit 10 never
+    reached the other 36 worklist files."""
+    FILES = [{"id": "z1", "name": "PS4 - code.zip", "parent_path": [],
+              "md5": "m1"}]
+
+    def _entry(self, **kw):
+        e = {"drive_file_id": "z1", "drive_file_name": "PS4 - code.zip",
+             "model": "unsupported", "source_md5": "m1", "md_path": None,
+             "formats_version": prepass.dedup.FORMATS_VERSION}
+        e.update(kw)
+        return [e]
+
+    def test_recorded_unsupported_dropped(self):
+        self.assertEqual(prepass.diff_tree(self.FILES, self._entry()), [])
+
+    def test_changed_bytes_reoffered(self):
+        self.assertEqual(len(prepass.diff_tree(self.FILES, self._entry(source_md5="m0"))), 1)
+
+    def test_renamed_reoffered(self):
+        self.assertEqual(len(prepass.diff_tree(self.FILES, self._entry(drive_file_name="old.zip"))), 1)
+
+    def test_older_formats_version_reoffered(self):
+        self.assertEqual(len(prepass.diff_tree(
+            self.FILES, self._entry(formats_version=prepass.dedup.FORMATS_VERSION - 1))), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

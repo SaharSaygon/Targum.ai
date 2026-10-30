@@ -10,7 +10,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from core import manifest
+from core import dedup, manifest
 from core.paths import SKILLS_DIR
 
 
@@ -264,6 +264,41 @@ def record_skip(
         entry["source_md5"] = source_md5
     if source_modified_time is not None:
         entry["source_modified_time"] = source_modified_time
+    entries = manifest.load_log()
+    entries = manifest.upsert_entry(entries, entry)
+    manifest.save_log(entries)
+    return entry
+
+
+def record_unsupported(
+    drive_file_id: str,
+    drive_filename: str,
+    source_hash: str,
+    reason: str,
+    source_md5: str | None = None,
+) -> dict:
+    """Upsert an "unsupported" manifest entry (format can't be translated).
+
+    Same shape as a skip entry. The pre-pass drops it while md5, name and
+    dedup.FORMATS_VERSION are unchanged (dedup.unsupported_unchanged); bumping
+    the version re-offers it with no manifest cleanup."""
+    entry = {
+        "drive_file_id":       drive_file_id,
+        "drive_file_name":     drive_filename,
+        "source_content_hash": source_hash,
+        "md_path":             None,
+        "course":              None,
+        "type":                None,
+        "translated_at":       None,
+        "model":               "unsupported",
+        "skip_reason":         reason,
+        "formats_version":     dedup.FORMATS_VERSION,
+        "cost_usd":            0,
+        "input_tokens":        0,
+        "output_tokens":       0,
+    }
+    if source_md5 is not None:
+        entry["source_md5"] = source_md5
     entries = manifest.load_log()
     entries = manifest.upsert_entry(entries, entry)
     manifest.save_log(entries)
