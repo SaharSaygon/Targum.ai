@@ -17845,5 +17845,35 @@
       "count": 82,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "15vQO1u6zPQnXYfZDqhkiqB6oIFKOjW8M",
+    "drive_file_name": "algo226b - moeda - solution.pdf",
+    "source_content_hash": "sha256:7cb36536e6a808d743cc590987daf47fffc99a79c9f687dd8c1c212b8acd738f",
+    "md_path": "Design of Algorithms/Exams/algo226b - moeda - solution_EN.md",
+    "course": "Design of Algorithms",
+    "type": "exam",
+    "translated_at": "2026-10-30T17:44:12Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.634192,
+    "input_tokens": 4,
+    "output_tokens": 10267,
+    "chosen_mode": "image",
+    "mode_reasoning": "Exam solution file under מבחנים with no ownership marker (no שלי/\"my\"), so it is translated. Course: תכנון אלגוריתמים → Design of Algorithms (approved mapping). Official: the name \"algo226b - moeda - solution\" follows staff naming, and the sample contains a typed exam header (08.07.26, point weights) and typed Unicode math (𝐺̂, 𝑐̂(𝑢,𝑣), flow-network construction), so unofficial_solution=false. Mode is image: recognizability 0.83 (below 0.85), tokens_per_page 159 (below 200), bytes_per_token 428 (high), and page token counts vary a lot (0 on p6, 57–83 on several pages, likely graph figures), so the scalars are borderline. Math-dense graph constructions with figures lose their layout in text mode, so image is the safer choice.",
+    "source_md5": "42c2210e34915e4259bd06b1121a9347",
+    "recognizability": 0.8269,
+    "tokens_per_page": 158.83,
+    "bytes_per_token": 427.65,
+    "math_token_fraction": 0.0971,
+    "max_garbage_run_DIAGNOSTIC": 15,
+    "page_count": 12,
+    "file_size_kb": 796,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-10-30T17:44:12Z",
+      "count": 0,
+      "unresolved": 1
+    }
   }
 ]
