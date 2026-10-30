@@ -17335,5 +17335,35 @@
       "count": 15,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1j89u4t9_TOxtKiYX4tU0vaSoMVkegnm_",
+    "drive_file_name": "מועד א 2026 קיץ.pdf",
+    "source_content_hash": "sha256:492c083a9a343a80b989d74125b723b2bfad46cb9be871d43fc6cac6bd4fc804",
+    "md_path": "Electromagnetic Fields/Exams/מועד א 2026 קיץ_EN.md",
+    "course": "Electromagnetic Fields",
+    "type": "exam",
+    "translated_at": "2026-10-30T16:46:39Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.668275,
+    "input_tokens": 4,
+    "output_tokens": 6902,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course: the folder שדות אלקטרומגנטיים has an approved mapping, Electromagnetic Fields. Type: the file is in מבחנים (exams) and is named מועד א 2026 קיץ (Moed A, summer 2026), so it is an exam. No solution stem (פתר) appears in the path, so neither solution rule applies and it should be translated. Mode: image. The signals are weak for text: tokens_per_page is low at 125, bytes_per_token is high at 393, and recognizability is middling at 0.76. That points to scanned or figure-heavy pages. The case is borderline, so I defaulted to image, which is the safer choice.",
+    "source_md5": "14ed91b990ff9d2a3aac4f0f1a672ae5",
+    "recognizability": 0.7636,
+    "tokens_per_page": 125.0,
+    "bytes_per_token": 393.22,
+    "math_token_fraction": 0.0382,
+    "max_garbage_run_DIAGNOSTIC": 28,
+    "page_count": 9,
+    "file_size_kb": 432,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-10-30T16:46:39Z",
+      "count": 3,
+      "unresolved": 0
+    }
   }
 ]
