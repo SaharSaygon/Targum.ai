@@ -18025,5 +18025,35 @@
       "count": 6,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1F9YV5XHzGRvG3szdDzTftBdDoaNPwhx_",
+    "drive_file_name": "עבודה 1 מבוא לעיבוד אותות 2027 סמסטר א.pdf",
+    "source_content_hash": "sha256:a3d657202dcab8238b4c9d773a3e2684ef37790fa8b9690a3d87676492fb6623",
+    "md_path": "Introduction to Signal Processing/Homework/עבודה 1 מבוא לעיבוד אותות 2027 סמסטר א_EN.md",
+    "course": "Introduction to Signal Processing",
+    "type": "homework",
+    "translated_at": "2026-11-07T17:02:42Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.29773,
+    "input_tokens": 4,
+    "output_tokens": 2665,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course: מבוא לעיבוד אותות is mapped to Introduction to Signal Processing. Type: the file sits in עבודות בית/נקי (clean copies) and is named עבודה 1, so it's a blank homework assignment. It is not a solution, because no פתר stem appears anywhere in the path, so neither skip case applies. Mode: image. tokens_per_page is very low (32, well under ~100) and bytes_per_token is very high (3616), which points to a scanned or raster PDF. recognizability (0.73) is not high enough to argue for text mode.",
+    "source_md5": "a7415c250a3789003fef80bf951e927b",
+    "recognizability": 0.7292,
+    "tokens_per_page": 32.0,
+    "bytes_per_token": 3616.0,
+    "math_token_fraction": 0.0,
+    "max_garbage_run_DIAGNOSTIC": 4,
+    "page_count": 3,
+    "file_size_kb": 339,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-11-07T17:02:42Z",
+      "count": 3,
+      "unresolved": 0
+    }
   }
 ]
