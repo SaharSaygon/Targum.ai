@@ -17965,5 +17965,65 @@
       "count": 17,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1guMD1EhfORlMxlSn3J49prcC07Q8FUcg",
+    "drive_file_name": "עותק של מעגלים אנלוגיים תרגול 2 - 4.11.pdf",
+    "source_content_hash": "sha256:28d8a730720d8f13f7db2ff1d476712a871911e80e488335f7c771a5785b5b02",
+    "md_path": "Introduction to Analog Circuits/Tutorials/עותק של מעגלים אנלוגיים תרגול 2 - 4.11_EN.md",
+    "course": "Introduction to Analog Circuits",
+    "type": "tutorial",
+    "translated_at": "2026-11-07T10:24:02Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.696432,
+    "input_tokens": 4,
+    "output_tokens": 7161,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course folder מבוא למעגלים אנלוגיים maps to the approved name Introduction to Analog Circuits. The filename says תרגול 2 and the file sits in the תרגולים folder, so it is a tutorial; the \"עותק של\" prefix only means \"copy of\". Mode is image: pypdf read only 27.4 tokens per page, and each token costs 2580 bytes, so the pages are scanned or handwritten. That outweighs the high recognizability of 0.92, which is measured on very little text.",
+    "source_md5": "0b9a67a1834c1b096a8623067fae429d",
+    "recognizability": 0.9203,
+    "tokens_per_page": 27.44,
+    "bytes_per_token": 2579.83,
+    "math_token_fraction": 0.0501,
+    "max_garbage_run_DIAGNOSTIC": 3,
+    "page_count": 16,
+    "file_size_kb": 1106,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-11-07T10:24:02Z",
+      "count": 21,
+      "unresolved": 0
+    }
+  },
+  {
+    "drive_file_id": "1oILK51yshhcN8IOTItUE_j9eX8MV8JKm",
+    "drive_file_name": "עותק של עיבוד אותות תרגול 2 - 2.11.pdf",
+    "source_content_hash": "sha256:b074f076962d3574460c54524bebefa609695046f27a74340c48795c0ccb5e22",
+    "md_path": "Introduction to Signal Processing/Tutorials/עותק של עיבוד אותות תרגול 2 - 2.11_EN.md",
+    "course": "Introduction to Signal Processing",
+    "type": "tutorial",
+    "translated_at": "2026-11-07T10:24:36Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.636522,
+    "input_tokens": 4,
+    "output_tokens": 14023,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course: the folder מבוא לעיבוד אותות is in the approved mappings as Introduction to Signal Processing. Type: the folder is תרגולים and the filename says תרגול 2, so this is a tutorial. It is not a solution file, so neither skip rule applies. Mode: image. Text extraction returned nothing (0 tokens per page, 0.0 recognizability) from a 4-page, 1533 KB file, so the pages are scanned or raster images.",
+    "source_md5": "75ae8132885b69c094f90c698472a3e2",
+    "recognizability": 0.0,
+    "tokens_per_page": 0.0,
+    "bytes_per_token": 1569792.0,
+    "math_token_fraction": 0.0,
+    "max_garbage_run_DIAGNOSTIC": 0,
+    "page_count": 4,
+    "file_size_kb": 1533,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-11-07T10:24:36Z",
+      "count": 6,
+      "unresolved": 0
+    }
   }
 ]
