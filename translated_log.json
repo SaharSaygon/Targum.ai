@@ -18074,17 +18074,17 @@
   {
     "drive_file_id": "1eX-E77C6jLp4mZTAtVvlyGDnB4BeYoLj",
     "drive_file_name": "עבודה 1.pdf",
-    "source_content_hash": "sha256:1c4635bb02ee93993cb8563d3fe18e95dfc04aa809ddcf79d01037b9784a2d26",
+    "source_content_hash": "sha256:33c25052892f4c85372a57805a027103ccb7123a823f1b01031c2dd33fd36ecf",
     "md_path": null,
     "course": null,
     "type": null,
     "translated_at": null,
     "model": "skipped_permanent",
-    "skip_reason": "Handwritten homework solution: the path has a homework folder (עבודות) and a solution folder (פתור שלי), and no לתרגם override marker. Extraction found no text at all (0 tokens per page, 0.0 recognizability, 8192 bytes per token), so the pages are raster/handwritten, not a typed official solution. The folder name also says 'mine' (שלי).",
+    "skip_reason": "Handwritten homework solution (עבוד-homework ancestor + פתר-solution segment 'פתור שלי'): tokens_per_page 30.8, bytes_per_token ~15001, recognizability 0.21 → user's own handwritten solution.",
     "cost_usd": 0,
     "input_tokens": 0,
     "output_tokens": 0,
-    "source_md5": "c30b9453901a0adecd7e018a82cc779d"
+    "source_md5": "b2804328fe2b72a94e2a44557cb36d17"
   },
   {
     "drive_file_id": "1beq9NSTMaNf6i8zQSrFe5yP6KZRdiHmN",
