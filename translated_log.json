@@ -18205,5 +18205,35 @@
       "count": 6,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1qAE0x7aG8Rvm1pqpIMmQ2IVL9AajHf3r",
+    "drive_file_name": "Assignment_1_SPL_2026_2027 (1).pdf",
+    "source_content_hash": "sha256:99b7fdcc3fe5e6655a444ffb9c409409ea73f5d6e6393edc55437dedd0665e67",
+    "md_path": "Systems Programming/Homework/Assignment_1_SPL_2026_2027 (1)_EN.md",
+    "course": "Systems Programming",
+    "type": "homework",
+    "translated_at": "2026-11-11T12:56:35Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.74604,
+    "input_tokens": 4,
+    "output_tokens": 16257,
+    "chosen_mode": "text",
+    "mode_reasoning": "Course: תכנות מערכות maps to the approved name Systems Programming. Type: the parent folder עבודות means homework, and the file is the Assignment 1 brief itself, not a solution (no פתר/Sol in the path), so the solution-skip rule does not apply. Mode: text, because the PDF is typed: tokens_per_page is 397, bytes_per_token is 70 (normal for a 435 KB, 16-page file) and math_token_fraction is ~0. The moderate recognizability (0.69) most likely comes from code snippets and English identifiers in an SPL (Systems Programming) assignment, not from handwriting.",
+    "source_md5": "765a30a376a1d52ed9d1ee339bbfaef2",
+    "recognizability": 0.6913,
+    "tokens_per_page": 397.06,
+    "bytes_per_token": 70.11,
+    "math_token_fraction": 0.0022,
+    "max_garbage_run_DIAGNOSTIC": 42,
+    "page_count": 16,
+    "file_size_kb": 435,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-11-11T12:56:35Z",
+      "count": 1,
+      "unresolved": 0
+    }
   }
 ]
