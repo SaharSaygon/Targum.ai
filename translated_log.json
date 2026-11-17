@@ -18445,5 +18445,35 @@
       "count": 55,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1OeerregxBKUSXtRPTM0OYp-GNGKRjE1j",
+    "drive_file_name": "Microsoft PowerPoint - Lecture1_2026-27 first semester.pdf",
+    "source_content_hash": "sha256:c024032dd5216ff46cb16af9dc529c2876615eaf4a45aa24a3810aa5883edfe7",
+    "md_path": "Writing Workshop/Lectures/Microsoft PowerPoint - Lecture1_2026-27 first semester_EN.md",
+    "course": "Writing Workshop",
+    "type": "lecture",
+    "translated_at": "2026-11-17T19:04:10Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 2.200235,
+    "input_tokens": 8,
+    "output_tokens": 17604,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course: סדנת כתיבה maps to the approved name Writing Workshop. Type: the filename says \"Lecture1\", so this is a lecture. Mode: image. Signals: tokens_per_page is 49.4 (under ~100), bytes_per_token is 1292 (very high) and recognizability is 0.76 (below 0.85). On 72 PowerPoint slides this points to slides that are mostly images or graphics, where text extraction would lose content. Image is the safer choice when unsure.",
+    "source_md5": "0f21bd76232d68e042a128968b62d056",
+    "recognizability": 0.7579,
+    "tokens_per_page": 49.4,
+    "bytes_per_token": 1292.31,
+    "math_token_fraction": 0.0053,
+    "max_garbage_run_DIAGNOSTIC": 7,
+    "page_count": 72,
+    "file_size_kb": 4489,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-11-17T19:04:10Z",
+      "count": 8,
+      "unresolved": 2
+    }
   }
 ]
