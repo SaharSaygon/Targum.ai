@@ -18475,5 +18475,65 @@
       "count": 8,
       "unresolved": 2
     }
+  },
+  {
+    "drive_file_id": "1NAJcu36xv9FIfPvSvraO2DZ3zvSFiOO8",
+    "drive_file_name": "עיבוד אותות תרגול 4 - 15.11.pdf",
+    "source_content_hash": "sha256:9cf65420cced81d802bbbb7f0667ecfbedfca75523ca426dfdad562f9b22d071",
+    "md_path": "Introduction to Signal Processing/Tutorials/עיבוד אותות תרגול 4 - 15.11_EN.md",
+    "course": "Introduction to Signal Processing",
+    "type": "tutorial",
+    "translated_at": "2026-11-18T12:56:11Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.587711,
+    "input_tokens": 4,
+    "output_tokens": 12906,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course folder מבוא לעיבוד אותות maps to the approved name \"Introduction to Signal Processing\". The folder תרגולים and the name \"תרגול 4\" (Tutorial 4) make this a tutorial. It is not a solution, so no skip rule applies. Mode is image: no extractable text (0 tokens/page, recognizability 0.0) in a 1.4 MB, 3-page file means scanned or handwritten pages.",
+    "source_md5": "edb5471f0dddf32b22d5d98b28dbeefd",
+    "recognizability": 0.0,
+    "tokens_per_page": 0.0,
+    "bytes_per_token": 1435648.0,
+    "math_token_fraction": 0.0,
+    "max_garbage_run_DIAGNOSTIC": 0,
+    "page_count": 3,
+    "file_size_kb": 1402,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-11-18T12:56:11Z",
+      "count": 3,
+      "unresolved": 0
+    }
+  },
+  {
+    "drive_file_id": "1i3_2LAR-KWsk3mU3B20mWj5Pnxn76-dr",
+    "drive_file_name": "מעגלים אנלוגיים - חוברת הרצאות.pdf",
+    "source_content_hash": "sha256:8a4ebe96ee13b4068b9dafcd3cabcca06a93819db038e1434e5edff6e10a6d7b",
+    "md_path": "Introduction to Analog Circuits/Lectures/מעגלים אנלוגיים - חוברת הרצאות_EN.md",
+    "course": "Introduction to Analog Circuits",
+    "type": "lecture",
+    "translated_at": "2026-11-18T14:20:55Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 20.981304,
+    "input_tokens": 48,
+    "output_tokens": 462488,
+    "chosen_mode": "image",
+    "mode_reasoning": "Route: approved course מבוא למעגלים אנלוגיים → Introduction to Analog Circuits. Parent folder הרצאות and filename חוברת הרצאות mean lecture. Mode: image. Overall recognizability is only 0.69 and bytes_per_token is high at 447 (about 124 KB per page), so many pages are raster. Per-page yield swings widely: pages 14-152 have 500-1000 tokens, while pages 177-316 mostly have under 100. Pages 317-333 return 0 tokens, so they are pure scans. Many pages also score low recognizability (0.25-0.4). This hybrid pattern, with load-bearing figures or scanned pages, means text mode would fabricate or drop content. Flag for review: the booklet is long (335 pages) and figure-heavy (circuit diagrams), and its last ~20 pages are scan-only.",
+    "source_md5": "87664f0ee9311f3c96274ce17bd989e2",
+    "recognizability": 0.6898,
+    "tokens_per_page": 284.99,
+    "bytes_per_token": 447.38,
+    "math_token_fraction": 0.0069,
+    "max_garbage_run_DIAGNOSTIC": 55,
+    "page_count": 335,
+    "file_size_kb": 41710,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-11-18T14:20:55Z",
+      "count": 464,
+      "unresolved": 20
+    }
   }
 ]
