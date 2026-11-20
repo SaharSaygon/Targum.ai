@@ -18535,5 +18535,50 @@
       "count": 464,
       "unresolved": 20
     }
+  },
+  {
+    "drive_file_id": "1Tti8wLCSMr8y25-ShwgeFQbJd_LA3CWn",
+    "drive_file_name": "עבודה 2.pdf",
+    "source_content_hash": "sha256:516eff8b832618920e96c802b1208eeeaee31d16ab041652a3fb03f07661b156",
+    "md_path": null,
+    "course": null,
+    "type": null,
+    "translated_at": null,
+    "model": "skipped_permanent",
+    "skip_reason": "Handwritten homework solution: עבוד-homework ancestor (עבודות בית) + פתר-solution segment (פתור שלי), no לתרגם marker. Signals show handwriting: tokens_per_page 8.5, bytes_per_token 27648, recognizability 0.0.",
+    "cost_usd": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "source_md5": "14932ecb6e8055bbac0a184ef68411ab"
+  },
+  {
+    "drive_file_id": "1vgBZBsxsJ4ra7XUetxInsydFgixIToG-",
+    "drive_file_name": "הרצאה 10",
+    "source_content_hash": "sha256:96478d70da9d75045ea4b871e4b98340a71659c2164bec884b880d1ac2948414",
+    "md_path": "Computational Models/Lectures/הרצאה 10_EN.md",
+    "course": "Computational Models",
+    "type": "lecture",
+    "translated_at": "2026-11-20T16:02:25Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 1.213073,
+    "input_tokens": 8,
+    "output_tokens": 12439,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course: מודלים חישוביים maps to the approved name Computational Models. Type: lecture, because the file is הרצאה 10 inside the הרצאות (lectures) folder. Mode: image. pypdf read very little text: about 36 tokens per page, about 285 bytes per token, and only 0.34 of the text was recognizable. That points to scanned or handwritten slides, where text mode would make up content.",
+    "source_md5": "1189a66757b2c56c8b3e3777a3aea780",
+    "recognizability": 0.3444,
+    "tokens_per_page": 35.87,
+    "bytes_per_token": 285.07,
+    "math_token_fraction": 0.0726,
+    "max_garbage_run_DIAGNOSTIC": 26,
+    "page_count": 68,
+    "file_size_kb": 679,
+    "figures": {
+      "status": "none",
+      "pass_version": 1,
+      "at": "2026-11-20T16:02:25Z",
+      "count": 0,
+      "unresolved": 0
+    }
   }
 ]
