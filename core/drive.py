@@ -4,12 +4,13 @@
 # mid-run. Only what list_folder needs lives here for now; download/sha256
 # helpers come later.
 import os
+import sys
 import threading
 
 from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
-from google_auth_oauthlib.flow import InstalledAppFlow
+from google_auth_oauthlib.flow import InstalledAppFlow, WSGITimeoutError
 from googleapiclient.discovery import build
 
 from core.paths import CREDENTIALS_PATH, TOKEN_PATH
@@ -33,22 +34,62 @@ _EXPORT_MIME = "application/pdf"
 _NUM_RETRIES = 5
 
 
+class DriveAuthRequired(RuntimeError):
+    """The stored Google token is missing or dead and a browser sign-in is
+    needed, but this process may not wait for one (or waited and got none)."""
+
+
+# Seconds to wait for the browser sign-in. Set by scripts/run_agent.sh for
+# "Run now" (--force) runs, where the owner is at the keyboard.
+INTERACTIVE_ENV = "TARGUM_DRIVE_INTERACTIVE_AUTH"
+_TTY_SIGNIN_TIMEOUT = 300
+EXIT_SIGNIN_NEEDED = 3   # `python -m core.drive` exit status, read by run_agent.sh
+
+
+def _signin_timeout():
+    """Seconds this process may wait for a browser sign-in, or None when it
+    must not start one. Allowed from a terminal, or when INTERACTIVE_ENV holds
+    a positive number of seconds. A scheduled launchd run has neither: the
+    2026-11-26 run waited 44 hours on a sign-in nobody saw."""
+    raw = os.environ.get(INTERACTIVE_ENV, "").strip()
+    if raw:
+        try:
+            seconds = int(raw)
+        except ValueError:
+            return None
+        return seconds if seconds > 0 else None
+    try:
+        return _TTY_SIGNIN_TIMEOUT if sys.stdin.isatty() else None
+    except (AttributeError, ValueError):   # stdin closed or replaced
+        return None
+
+
 def get_credentials():
     creds = None
     if TOKEN_PATH.exists():
         creds = Credentials.from_authorized_user_file(str(TOKEN_PATH), SCOPES)
     if not creds or not creds.valid:
+        why = "no stored Google token"
         if creds and creds.expired and creds.refresh_token:
             try:
                 creds.refresh(Request())
-            except RefreshError:
+            except RefreshError as e:
                 # Refresh token revoked/expired (invalid_grant): the cached token
-                # is dead, so drop it and fall back to a fresh interactive OAuth
-                # flow instead of crashing mid-run.
+                # is dead, so drop it; a browser sign-in is the only way back.
+                why = f"Google refused the stored token ({e.args[0] if e.args else e})"
                 creds = None
         if not creds or not creds.valid:
+            timeout = _signin_timeout()
+            if timeout is None:
+                raise DriveAuthRequired(
+                    f"{why}; a browser sign-in is needed and this run may not "
+                    "wait for one")
             flow = InstalledAppFlow.from_client_secrets_file(str(CREDENTIALS_PATH), SCOPES)
-            creds = flow.run_local_server(port=0)
+            try:
+                creds = flow.run_local_server(port=0, timeout_seconds=timeout)
+            except WSGITimeoutError as e:
+                raise DriveAuthRequired(
+                    f"{why}; no browser sign-in within {timeout}s") from e
         with open(TOKEN_PATH, "w") as f:
             f.write(creds.to_json())
     return creds
@@ -187,3 +228,19 @@ def list_folder_children(folder_id, include_md5=False):
         if not page_token:
             break
     return children
+
+
+if __name__ == "__main__":
+    # Sign-in check for scripts/run_agent.sh: `python -m core.drive`.
+    # Exit 0 = token usable (refreshed, or signed in when that is allowed),
+    # EXIT_SIGNIN_NEEDED = a browser sign-in is needed, 1 = anything else
+    # (network, missing credentials.json) — the wrapper treats 1 as inconclusive.
+    try:
+        get_credentials()
+    except DriveAuthRequired as e:
+        print(f"Drive sign-in needed: {e}", file=sys.stderr)
+        sys.exit(EXIT_SIGNIN_NEEDED)
+    except Exception as e:
+        print(f"Drive sign-in check failed: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(1)
+    print("Drive sign-in OK")

@@ -101,6 +101,7 @@ _ABORTS = {
     "CONFIG ERROR": "CONFIG ERROR",
     "OAUTH TOKEN MISSING": "TOKEN MISSING",
     "NO NETWORK": "NO NETWORK",
+    "GOOGLE SIGN-IN NEEDED": "GOOGLE SIGN-IN NEEDED",
 }
 _STARTING = ("due → starting", "forced run (--force)")
 

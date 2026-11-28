@@ -8,12 +8,15 @@
 # second invocation the same day is a silent no-op.
 #
 # Sequence: due-check → cd repo root → OAuth token from Keychain → wait for
-# network (wake-triggered firings can beat Wi-Fi re-association) → model check
-# (upgrade claude-agent-sdk only if its bundled CLI doesn't know the model)
-# → run agent
+# network (wake-triggered firings can beat Wi-Fi re-association) → Google Drive
+# sign-in check (a dead token aborts with a notification instead of waiting
+# for a browser sign-in) → model check (upgrade claude-agent-sdk only if its
+# bundled CLI doesn't know the model)
+# → run agent (killed after max_run_minutes)
 # → stamp (only if the agent reached its RUN SUMMARY — a startup crash stays
 # due and retries tomorrow) → log → notify (macOS notification; full summary
-# stays in the logs) → commit state (commit only, no push).
+# stays in the logs) → commit state (commit only, no push) → sync the vault
+# repo to GitHub (~/bin/university-sync.sh).
 #
 # One-time setup (see Documentation/unattended_runs.md):
 #   security add-generic-password -a "$USER" -s targum-claude-oauth -w '<token from `claude setup-token`>'
@@ -27,6 +30,10 @@ set -u
 # launchd's default PATH lacks /opt/homebrew/bin, so pdf2image can't find
 # poppler (pdfinfo/pdftoppm) and every image-mode file fails.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+# Python block-buffers stdout when it is a file, so a killed run lost every
+# line it had printed (the 2026-11-26 run left no trace of what it waited on).
+export PYTHONUNBUFFERED=1
 
 FORCE=0
 case "${1:-}" in
@@ -65,17 +72,20 @@ notify() {
     fi
 }
 
-# ── 1. config: interval + auth mode + per-run file cap ───────────────────────
+# ── 1. config: interval + auth mode + per-run file cap + time limit ──────────
 # max_files_per_run (menu-bar "Max files per run") is read raw: core.config
 # ignores unknown keys, so a bad value degrades to 0 = unlimited instead of
-# aborting the run.
+# aborting the run. max_run_minutes is read the same way: absent or bad = 180,
+# 0 = no limit.
 if ! CFG="$("$PY" -c 'from core.config import load_config
 from core.paths import CONFIG_PATH
 import json
 c = load_config()
 m = json.loads(CONFIG_PATH.read_text(encoding="utf-8")).get("max_files_per_run", 0)
 m = m if isinstance(m, int) and not isinstance(m, bool) and m > 0 else 0
-print(c.run_interval_days, c.auth_mode, m, c.model)' 2>>"$LAUNCHD_LOG")"; then
+t = json.loads(CONFIG_PATH.read_text(encoding="utf-8")).get("max_run_minutes", 180)
+t = t if isinstance(t, int) and not isinstance(t, bool) and t >= 0 else 180
+print(c.run_interval_days, c.auth_mode, m, c.model, t)' 2>>"$LAUNCHD_LOG")"; then
     llog "CONFIG ERROR — run aborted before due-check"
     notify "Targum run: CONFIG ERROR" \
         "config.json failed to load; the unattended run aborted. See $LAUNCHD_LOG"
@@ -86,6 +96,7 @@ INTERVAL_DAYS="$1"
 AUTH_MODE="$2"
 MAX_FILES="$3"
 MODEL="$4"
+MAX_RUN_MIN="$5"
 
 # ── 2. due-check: silent no-op when not yet due ──────────────────────────────
 NOW="$(date +%s)"
@@ -136,6 +147,29 @@ until "$PY" -c 'import socket; socket.getaddrinfo("oauth2.googleapis.com", 443)'
     WAITED=$((WAITED + 10))
 done
 [ "$WAITED" -gt 0 ] && llog "network up after ${WAITED}s wait"
+
+# ── 4a. Google Drive sign-in: when Google refuses the stored token the agent
+#      needs a browser sign-in. A scheduled run must not wait for one (the
+#      2026-11-26 run waited 44 hours), so it aborts here with a notification.
+#      "Run now" (--force) means the owner is at the keyboard: the browser
+#      opens and the check waits up to 5 minutes. No stamp on abort → stays
+#      due. Any other failure of the check is logged and the run proceeds ────
+[ "$FORCE" -eq 1 ] && export TARGUM_DRIVE_INTERACTIVE_AUTH=300
+"$PY" -m core.drive >> "$LAUNCHD_LOG" 2>&1
+RC=$?
+if [ "$RC" -eq 3 ]; then
+    llog "GOOGLE SIGN-IN NEEDED — run aborted"
+    if [ "$FORCE" -eq 1 ]; then
+        notify "Targum run: GOOGLE SIGN-IN NEEDED" \
+            "No Google sign-in within 5 minutes. Click Run now again and approve the browser tab."
+    else
+        notify "Targum run: GOOGLE SIGN-IN NEEDED" \
+            "Google refused the stored Drive token. Click Run now in the menu bar and approve the browser tab. The run stays due."
+    fi
+    exit 1
+elif [ "$RC" -ne 0 ]; then
+    llog "Drive sign-in check inconclusive (exit $RC) — continuing"
+fi
 
 # ── 4b. SDK model check, upgrade ON DEMAND: claude-agent-sdk bundles its own
 #      Claude Code CLI, whose model catalog gates which models work. The last
@@ -209,6 +243,7 @@ if [ "$MAX_FILES" -gt 0 ]; then
         LIMIT_NOTE=", max_files=$MAX_FILES IGNORED (legacy path has no --limit)"
     fi
 fi
+[ "$MAX_RUN_MIN" -gt 0 ] && LIMIT_NOTE="$LIMIT_NOTE, time limit=${MAX_RUN_MIN}m"
 llog "due → starting $MODULE (auth_mode=$AUTH_MODE, interval=${INTERVAL_DAYS}d${LIMIT_NOTE})"
 MARKER="$LOGS_DIR/.run_marker"
 # menu-bar "Kill run" drops this flag right before signalling the agent, so
@@ -216,8 +251,26 @@ MARKER="$LOGS_DIR/.run_marker"
 KILLED_FLAG="$LOGS_DIR/.killed"
 rm -f "$KILLED_FLAG"
 : > "$MARKER"
+# The agent runs under a time limit (max_run_minutes; 0 = none): past it, the
+# agent and everything it spawned (its own process group) get SIGTERM, then
+# SIGKILL 5s later, and the exit status is 124. Otherwise the agent's own
+# status passes through (128+N when signal N killed it).
 # $LIMIT_ARGS is intentionally unquoted (word-split into "--limit N")
-"$PY" -m "$MODULE" $LIMIT_ARGS >> "$LAUNCHD_LOG" 2>&1
+perl -e '
+    my ($limit, @cmd) = @ARGV;
+    my $pid = fork();
+    die "fork: $!" unless defined $pid;
+    if (!$pid) { setpgrp(0, 0); exec @cmd or die "exec: $!" }
+    my $timed_out = 0;
+    $SIG{ALRM} = sub { $timed_out = 1; kill "TERM", -$pid; sleep 5; kill "KILL", -$pid };
+    $SIG{TERM} = sub { kill "TERM", -$pid };
+    alarm $limit;
+    my $r;
+    do { $r = waitpid($pid, 0) } while ($r == -1 && $!{EINTR});
+    my $st = $?;
+    exit 124 if $timed_out;
+    exit(($st & 127) ? 128 + ($st & 127) : $st >> 8);
+' $((MAX_RUN_MIN * 60)) "$PY" -m "$MODULE" $LIMIT_ARGS >> "$LAUNCHD_LOG" 2>&1
 EXIT=$?
 
 # ── 6. status + stamp + notification ─────────────────────────────────────────
@@ -242,6 +295,7 @@ rm -f "$KILLED_FLAG"
 case "$EXIT" in
     0) STATUS="OK" ;;
     1) if [ "$HAVE_SUMMARY" -eq 1 ]; then STATUS="DEGRADED"; else STATUS="CRASHED (exit 1)"; fi ;;
+    124) STATUS="TIMED OUT (limit ${MAX_RUN_MIN}m)" ;;
     *) STATUS="CRASHED (exit $EXIT)" ;;
 esac
 [ "$KILLED" -eq 1 ] && STATUS="KILLED (from menu bar)"
@@ -254,6 +308,8 @@ if [ "$EXIT" -eq 0 ] || [ "$HAVE_SUMMARY" -eq 1 ]; then
 else
     if [ "$KILLED" -eq 1 ]; then
         llog "run $RUN_ID killed from menu bar — last_run NOT stamped, retries tomorrow"
+    elif [ "$EXIT" -eq 124 ]; then
+        llog "run $RUN_ID stopped at the ${MAX_RUN_MIN}m time limit — last_run NOT stamped, retries tomorrow"
     else
         llog "run $RUN_ID crashed before RUN SUMMARY — last_run NOT stamped, retries tomorrow"
     fi
@@ -268,6 +324,8 @@ if [ "$HAVE_SUMMARY" -eq 1 ]; then
 else
     if [ "$KILLED" -eq 1 ]; then
         SUMMARY="Run killed from the menu bar — unfinished files are re-offered next run"
+    elif [ "$EXIT" -eq 124 ]; then
+        SUMMARY="Run stopped at the ${MAX_RUN_MIN}-minute limit (max_run_minutes) — unfinished files are re-offered next run. See ${RUN_LOG:-$LAUNCHD_LOG}"
     else
         SUMMARY="Run crashed before printing a summary — see ${RUN_LOG:-$LAUNCHD_LOG}"
     fi
@@ -282,6 +340,13 @@ if [ -n "$(git status --porcelain -- translated_log.json courses.json)" ]; then
     else
         llog "STATE COMMIT FAILED (run $RUN_ID) — commit manually"
     fi
+fi
+
+# ── 8. push new translations: the vault is the GitHub repo SaharSaygon/University;
+#      sync it now instead of waiting for the 10-minute sync job ──────────────
+SYNC="$HOME/bin/university-sync.sh"
+if [ -x "$SYNC" ]; then
+    if "$SYNC"; then llog "vault synced to GitHub"; else llog "VAULT SYNC FAILED — see ~/Library/Logs/university-sync.log"; fi
 fi
 
 exit "$EXIT"

@@ -22,15 +22,27 @@ Mac was asleep at 18:00). The wrapper then:
    re-associates (this crashed the 2026-08-02 and 2026-08-06 runs on DNS).
    The wrapper polls DNS for up to 3 minutes; still down → alert + abort
    *without* stamping, so it retries daily.
+   **Google Drive sign-in check** (`python -m core.drive`, added 2026-11-28)
+   — when Google refuses the stored `token.json` (`invalid_grant`), Drive
+   needs a browser sign-in. A scheduled run never waits for one: it logs
+   `GOOGLE SIGN-IN NEEDED`, notifies and aborts *without* stamping. "Run now"
+   (`--force`) opens the browser and waits up to 5 minutes. The 2026-11-26
+   run, before this check, waited 44 hours on that sign-in. Fix: click
+   **Run now** and approve the browser tab, or run
+   `.venv/bin/python -m core.drive` in a terminal.
 4. **Run** — `.venv/bin/python -m sdk.agent_sdk` (or `-m legacy.agent` when
-   `auth_mode: "api"`), output appended to `logs/launchd.log`.
+   `auth_mode: "api"`), output appended to `logs/launchd.log` unbuffered
+   (`PYTHONUNBUFFERED=1`, so a killed run keeps what it printed). The run has
+   a **time limit**, `max_run_minutes` in `config.json` (absent = 180, 0 =
+   none): past it the agent and everything it spawned are killed, the status
+   is `TIMED OUT`, and nothing is stamped. Files already saved stay recorded.
 5. **Stamp** — writes `logs/last_run` only when the agent completed its work
    loop (its log contains `RUN SUMMARY`) or exited 0: transiently-failed files
    stay unrecorded in the manifest and are retried on the *next due run*. A
    run that crashed *before* the summary does **not** stamp — it stays due and
    the whole run retries tomorrow instead of silently losing the interval.
 6. **Notify** — fires a macOS notification titled
-   `Targum run <run_id>: OK | DEGRADED | CRASHED` with the RUN SUMMARY counts
+   `Targum run <run_id>: OK | DEGRADED | CRASHED | TIMED OUT | KILLED` with the RUN SUMMARY counts
    (translated / skips / already_done / transient errors / cost / wall-clock).
    Exit 1 *with* a RUN SUMMARY = DEGRADED (transient errors / unresolved
    events); exit 1 *without* one = CRASHED (unhandled exception). macOS
@@ -84,7 +96,7 @@ A read-only rumps status app over the wrapper's artefacts - it never touches
 the agent. Title `📚` + state: `✅` last run OK, not due yet · `⏳` last run
 OK, due - waiting for the next 18:00 firing · `🔄` run in progress
 (`run_agent.sh` process alive) · `⚠️` last run DEGRADED · `❌` last run
-CRASHED / aborted (token, network, config) / interrupted.
+CRASHED / TIMED OUT / aborted (token, Google sign-in, network, config) / interrupted.
 
 Menu: last run (time, status, run id) with the RUN SUMMARY counts as a
 submenu; next run (first daily firing at/after `last_run + run_interval_days`);
@@ -121,6 +133,11 @@ launchctl kickstart -k gui/$(id -u)/ai.targum.menubar   # restart after editing 
 KeepAlive restarts it if it quits; stderr goes to `logs/menubar.err`.
 
 ## Notes
+
+- **Weekly Google sign-in.** `launchd.log` shows the Drive sign-in prompt
+  about every 7 days (Aug–Nov 2026). That is the lifetime of a refresh token
+  while the Google Cloud OAuth consent screen is in "Testing" status;
+  switching it to "In production" should stop it (not verified from here).
 
 - **SDK model check (SDK path only).** `claude-agent-sdk` bundles its own
   Claude Code CLI, and that CLI's model catalog decides which models work. The
