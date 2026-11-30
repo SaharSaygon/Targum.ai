@@ -23365,5 +23365,35 @@
       "count": 8,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1P_RcHuTEjBz1Gs5_eAnBzHZqefKyKFMk",
+    "drive_file_name": "עיבוד אותות הרצאה 7 - 30.11.pdf",
+    "source_content_hash": "sha256:c04baf6160ba4044f17416b47520fe52bb0dc96c037db7f4c07e2a8c90b9ddb4",
+    "md_path": "Introduction to Signal Processing/Lectures/עיבוד אותות הרצאה 7 - 30.11_EN.md",
+    "course": "Introduction to Signal Processing",
+    "type": "lecture",
+    "translated_at": "2026-11-30T21:18:42Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 1.881752,
+    "input_tokens": 8,
+    "output_tokens": 24228,
+    "chosen_mode": "image",
+    "mode_reasoning": "The course folder מבוא לעיבוד אותות is in the approved mappings as Introduction to Signal Processing. The parent folder הרצאות and the filename הרצאה 7 make this a lecture. Mode is image: tokens_per_page is 92.85 (below ~100), bytes_per_token is very high at 2557 (10.9 MB for 47 pages), and recognizability is low at 0.66. Together these point to scanned or handwritten pages, so text mode could make up content.",
+    "source_md5": "8eefa047c52a472aa9f600f4f0e5f537",
+    "recognizability": 0.6618,
+    "tokens_per_page": 92.85,
+    "bytes_per_token": 2557.65,
+    "math_token_fraction": 0.0096,
+    "max_garbage_run_DIAGNOSTIC": 39,
+    "page_count": 47,
+    "file_size_kb": 10900,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-11-30T21:18:42Z",
+      "count": 11,
+      "unresolved": 0
+    }
   }
 ]
