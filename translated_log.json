@@ -23395,5 +23395,65 @@
       "count": 11,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1hCgOHNjr0Y4pqQjiq4uYC2iWgzfWxrdw",
+    "drive_file_name": "עיבוד אותות תרגול 6 - 29.11.pdf",
+    "source_content_hash": "sha256:c3957e41b0cd1c3d1e7a229a8d8b6b7d415632bae9dd643b0f2106e23dd6214e",
+    "md_path": "Introduction to Signal Processing/Tutorials/עיבוד אותות תרגול 6 - 29.11_EN.md",
+    "course": "Introduction to Signal Processing",
+    "type": "tutorial",
+    "translated_at": "2026-12-02T16:02:04Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.511072,
+    "input_tokens": 4,
+    "output_tokens": 9560,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course folder מבוא לעיבוד אותות maps to the approved name Introduction to Signal Processing. The folder תרגולים and the filename's תרגול 6 make it a tutorial (type: tutorial). Mode is image: only 55 tokens per page, about 1853 bytes per token and recognizability of 0.32 point to scanned or handwritten pages.",
+    "source_md5": "55aea1e8f67b2ca82cdbff6bc4ec82ad",
+    "recognizability": 0.3182,
+    "tokens_per_page": 55.0,
+    "bytes_per_token": 1852.51,
+    "math_token_fraction": 0.0,
+    "max_garbage_run_DIAGNOSTIC": 32,
+    "page_count": 4,
+    "file_size_kb": 398,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-12-02T16:02:04Z",
+      "count": 3,
+      "unresolved": 0
+    }
+  },
+  {
+    "drive_file_id": "1vJbAaXUuN5dp2V44uZSW-tOuKE3KhET-",
+    "drive_file_name": "עיבוד אותות תרגול 5 - 22.11.pdf",
+    "source_content_hash": "sha256:b279c90f144b6ed6b2f05264df4e05831f5d6164024204b7229cc7c79f20ff60",
+    "md_path": "Introduction to Signal Processing/Tutorials/עיבוד אותות תרגול 5 - 22.11_EN.md",
+    "course": "Introduction to Signal Processing",
+    "type": "tutorial",
+    "translated_at": "2026-12-02T16:02:31Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.588213,
+    "input_tokens": 4,
+    "output_tokens": 12799,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course folder מבוא לעיבוד אותות maps to the approved name \"Introduction to Signal Processing\". Folder תרגולים and the filename's תרגול 5 make this a tutorial. Mode is image because the PDF has no extractable text: 0 tokens per page, recognizability 0.0, and about 1.39 MB of bytes for 3 pages. That means it is a raster scan or handwritten.",
+    "source_md5": "9b4a1df49b17dc79f08bc0933b091191",
+    "recognizability": 0.0,
+    "tokens_per_page": 0.0,
+    "bytes_per_token": 1387520.0,
+    "math_token_fraction": 0.0,
+    "max_garbage_run_DIAGNOSTIC": 0,
+    "page_count": 3,
+    "file_size_kb": 1355,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-12-02T16:02:31Z",
+      "count": 3,
+      "unresolved": 0
+    }
   }
 ]
