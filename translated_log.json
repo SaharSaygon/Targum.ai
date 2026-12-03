@@ -18074,17 +18074,17 @@
   {
     "drive_file_id": "1eX-E77C6jLp4mZTAtVvlyGDnB4BeYoLj",
     "drive_file_name": "עבודה 1.pdf",
-    "source_content_hash": "sha256:c129452614e9bb59f97234cb6e75eaa40da81f48f15d6248c94fb0b0f492dbe4",
+    "source_content_hash": "sha256:ba1910afd0a4287e9513a8a6f83bf9a46e8c11f7e9bb4f266f296982ed1b5514",
     "md_path": null,
     "course": null,
     "type": null,
     "translated_at": null,
     "model": "skipped_permanent",
-    "skip_reason": "Handwritten homework solution: the path has an עבוד-homework ancestor (עבודות) and a פתר-solution segment (פתור שלי). The signals show handwriting: tokens_per_page 43.7, bytes_per_token about 13246, recognizability 0.18.",
+    "skip_reason": "User's own handwritten homework solution: עבוד-homework ancestor (עבודות) + פתר-solution segment (פתור שלי), with handwritten signals (tokens_per_page 43.3, bytes_per_token ~13350, recognizability 0.18). No לתרגם override.",
     "cost_usd": 0,
     "input_tokens": 0,
     "output_tokens": 0,
-    "source_md5": "720dceb03f0d93eb031e3c46798efca7"
+    "source_md5": "e392657d50290d3d944462b934e2cc6a"
   },
   {
     "drive_file_id": "1beq9NSTMaNf6i8zQSrFe5yP6KZRdiHmN",
@@ -18644,18 +18644,18 @@
   {
     "drive_file_id": "1HuPFmWl1SyBbf2n4P-0Ac6ErztzN3kF5",
     "drive_file_name": "תרגיל בית 1_f839504d0fc5f3c2fab573a4aeb1a013.pdf",
-    "source_content_hash": "sha256:7165e3196369612ff62e8c19c941d7338d6102a253fa9cbfae5e63501180b4f3",
+    "source_content_hash": "sha256:208ea7a2b431c2fe76c6e1ead3445dfdcd8668d478b7a1d99b7f3a6297fedcac",
     "md_path": "Introduction to Analog Circuits/Homework/תרגיל בית 1_f839504d0fc5f3c2fab573a4aeb1a013_EN.md",
     "course": "Introduction to Analog Circuits",
     "type": "homework",
-    "translated_at": "2026-11-20T16:17:42Z",
+    "translated_at": "2026-12-03T16:01:20Z",
     "model": "subscription:claude-opus-5-5",
-    "cost_usd": 0.244616,
+    "cost_usd": 0.366731,
     "input_tokens": 4,
-    "output_tokens": 5690,
+    "output_tokens": 5167,
     "chosen_mode": "image",
-    "mode_reasoning": "Path עבודות/נקי/תרגיל בית 1 is a clean homework assignment with no solution segment (no פתר stem), so the solution-skip rules don't apply. Translate it as homework under the approved course name Introduction to Analog Circuits. Mode is image because the signals are mixed. tokens_per_page is borderline low (~115), bytes_per_token is high (~1155) and recognizability is only middling (0.83). That pattern fits circuit-diagram-heavy or partly scanned pages. math_token_fraction is low (0.02), so this isn't the formula-sheet case. When the signals are ambiguous, the rule is to default to image.",
-    "source_md5": "27784c0f2a99893c7a9630a4580478b4",
+    "mode_reasoning": "Course: approved mapping מבוא למעגלים אנלוגיים → Introduction to Analog Circuits. Type: homework, from עבודות/נקי (the clean folder inherits homework) and the filename תרגיל בית. This is a clean problem sheet, not a solution, so the solution-skip rules do not apply. Mode: image. The signals are borderline: tokens_per_page is low (~115), bytes_per_token is high (~1155) and recognizability is middling (0.83). Math fraction is low (0.02), so the large file size for its text likely comes from circuit diagrams or scanned pages. When signals are ambiguous, the rule defaults to image.",
+    "source_md5": "97ca8f9f77a092a1c6079e6a663c75b3",
     "recognizability": 0.8256,
     "tokens_per_page": 114.67,
     "bytes_per_token": 1154.98,
@@ -18664,10 +18664,10 @@
     "page_count": 3,
     "file_size_kb": 388,
     "figures": {
-      "status": "done",
+      "status": "none",
       "pass_version": 1,
-      "at": "2026-11-20T16:17:42Z",
-      "count": 18,
+      "at": "2026-12-03T16:01:20Z",
+      "count": 0,
       "unresolved": 0
     }
   },
@@ -23219,17 +23219,17 @@
   {
     "drive_file_id": "1G4kfCWrdWzTtgNOQ1AWej8y8ndh2p6aM",
     "drive_file_name": "בוחן 2024 - בוחן 1 (מקום לתשובות).pdf",
-    "source_content_hash": "sha256:931d1fb1263249b4dbd4ac8248bffeb13fc7d5ad4162995016482cf61abaa2b2",
+    "source_content_hash": "sha256:12c9bf1d414582d204532f9b99f5ea62c3139935234fe5c5092fdbf4a09315ee",
     "md_path": null,
     "course": null,
     "type": null,
     "translated_at": null,
     "model": "skipped_permanent",
-    "skip_reason": "User's own exam solution: the \"my solutions\" folder פתור שלי sits under the quiz folder בחנים, with no לתרגם override.",
+    "skip_reason": "User's own exam solution: פתר-solution segment with ownership marker שלי (\"פתור שלי\") under exam folder בחנים; no לתרגם override.",
     "cost_usd": 0,
     "input_tokens": 0,
     "output_tokens": 0,
-    "source_md5": "b2afaf2e5434f628c6a4d4e98636d313"
+    "source_md5": "5392ccec61661a26a14465f663ff54e2"
   },
   {
     "drive_file_id": "1OsoCfqvqPABKeKDGVHWnBMvkeNDxe-bX",
@@ -23455,5 +23455,35 @@
       "count": 3,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "10FR4FD8MiVatS5ZjX1ztbDt-5m03H9ps",
+    "drive_file_name": "עבודה 1.pdf",
+    "source_content_hash": "sha256:ce5d6b1d1d7f6884ad4c0df83cc71e878e5b8d0d24bf3307f404c8b8d514c978",
+    "md_path": null,
+    "course": null,
+    "type": null,
+    "translated_at": null,
+    "model": "skipped_permanent",
+    "skip_reason": "Handwritten homework solution: the path has an עבוד-homework ancestor (עבודות) and a פתר-solution segment (פתור שלי), and the extraction signals show handwriting. The user's own solution, so it is skipped permanently.",
+    "cost_usd": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "source_md5": "711579bb62ea5ee9db11a950de3c9b7d"
+  },
+  {
+    "drive_file_id": "1DP4tyjktxoGisdvXAS3LSNn6tKKb-YmP",
+    "drive_file_name": "בוחן 2025 - בוחן 1 (מקום לתשובות).pdf",
+    "source_content_hash": "sha256:569bc441888656350f22876b887edbd87b1532d8023a37b3b50200d6769e2558",
+    "md_path": null,
+    "course": null,
+    "type": null,
+    "translated_at": null,
+    "model": "skipped_permanent",
+    "skip_reason": "User's own exam solution: the file sits under בחנים (quizzes, an exam ancestor) and a פתור שלי segment, which contains the solution stem פתר and the ownership marker שלי. The path has no לתרגם override.",
+    "cost_usd": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "source_md5": "b934c2f692f42a78d6ec560e33f71302"
   }
 ]
