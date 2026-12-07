@@ -23905,5 +23905,35 @@
       "count": 1,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1mubkumtgb0q5uhiUH6bI-Es-QRf81pXE",
+    "drive_file_name": "Homework 3.pdf",
+    "source_content_hash": "sha256:59740f8e93097d4cd6dcf62755746e35e69cbc994fa16119de7f9fd838e952e9",
+    "md_path": "Computational Models/Homework/Homework 3_EN.md",
+    "course": "Computational Models",
+    "type": "homework",
+    "translated_at": "2026-12-07T17:58:41Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 0.301833,
+    "input_tokens": 4,
+    "output_tokens": 2607,
+    "chosen_mode": "image",
+    "mode_reasoning": "Route: מודלים חישוביים → Computational Models (approved mapping). The file sits in עבודות/נקי (clean homework), so it is a blank assignment, not a solution, and the solution-skip rules don't apply. type=homework. Mode: image. Signals are borderline. Recognizability is low (0.63), tokens_per_page is just under 200 (195) and bytes_per_token is moderate (224). Math is near zero (0.0017), so math fonts don't explain the low recognizability. Computational Models homework likely includes automaton diagrams, which text extraction would lose. Because the signals are mixed, I defaulted to the safer image mode.",
+    "source_md5": "e57ea4f07d200baf0b3026df8d4fdb8b",
+    "recognizability": 0.6297,
+    "tokens_per_page": 195.33,
+    "bytes_per_token": 223.67,
+    "math_token_fraction": 0.0017,
+    "max_garbage_run_DIAGNOSTIC": 8,
+    "page_count": 3,
+    "file_size_kb": 128,
+    "figures": {
+      "status": "none",
+      "pass_version": 1,
+      "at": "2026-12-07T17:58:41Z",
+      "count": 0,
+      "unresolved": 0
+    }
   }
 ]
