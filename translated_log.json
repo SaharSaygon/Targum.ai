@@ -23935,5 +23935,50 @@
       "count": 0,
       "unresolved": 0
     }
+  },
+  {
+    "drive_file_id": "1FYEanFhb-0B9hWaN1sNVGqkR7EXVn1f4",
+    "drive_file_name": "עבודה 3.pdf",
+    "source_content_hash": "sha256:44145637baa899fffa51327f24c8fca89d414d8db96fbaf93c00da804444b1b8",
+    "md_path": null,
+    "course": null,
+    "type": null,
+    "translated_at": null,
+    "model": "skipped_permanent",
+    "skip_reason": "Handwritten homework solution: the path has a homework folder (עבודות) and a solution folder (פתור שלי), and the signals show handwriting (tokens_per_page 25.3, bytes_per_token ~20.5k, recognizability 0.09). There is no לתרגם marker.",
+    "cost_usd": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "source_md5": "483af51fe66888e1b37cf00590b7d2b8"
+  },
+  {
+    "drive_file_id": "1g9B-2cQBMd3DjAIYC-ERd8Ts3CtqMzm_",
+    "drive_file_name": "05 Quiz Prep - Short_HE.pdf",
+    "source_content_hash": "sha256:f20590e1e391038e07144971d7e85c4bd1c92a47a3ec9b64364cb24962a8bf10",
+    "md_path": "Analog Circuits Lab/Tutorials/05 Quiz Prep - Short_HE_EN.md",
+    "course": "Analog Circuits Lab",
+    "type": "tutorial",
+    "translated_at": "2026-12-08T08:15:09Z",
+    "model": "subscription:claude-opus-5-5",
+    "cost_usd": 1.70526,
+    "input_tokens": 6,
+    "output_tokens": 41998,
+    "chosen_mode": "image",
+    "mode_reasoning": "Course: top-level folder מעבדת מעגלים אנלוגיים matches the approved mapping 'Analog Circuits Lab'. Type: the file is quiz-prep study material inside the experiment 6 (ניסוי 6) folder. It is not a quiz itself, so I routed it as tutorial. There is no solution or ownership marker, so no skip rule applies. Mode: image. tokens_per_page (209.5) is acceptable, but recognizability is only moderate (0.757) and bytes_per_token is very high (1165; 4.3 MB over 18 pages). That points to raster or figure-heavy pages, likely circuit diagrams and scope captures, and text mode would lose them. The signals are mixed, and image is the safer choice when they are.",
+    "source_md5": "8e65adab195af1bc1c16cee75c8462dc",
+    "recognizability": 0.7571,
+    "tokens_per_page": 209.5,
+    "bytes_per_token": 1165.48,
+    "math_token_fraction": 0.1066,
+    "max_garbage_run_DIAGNOSTIC": 8,
+    "page_count": 18,
+    "file_size_kb": 4292,
+    "figures": {
+      "status": "done",
+      "pass_version": 1,
+      "at": "2026-12-08T08:15:09Z",
+      "count": 60,
+      "unresolved": 0
+    }
   }
 ]
