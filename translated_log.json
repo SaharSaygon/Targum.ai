@@ -23984,17 +23984,17 @@
   {
     "drive_file_id": "1hVq0MkEgH4l8DFOkX_wP7O_7SyY8_M1D",
     "drive_file_name": "עבודה 3.pdf",
-    "source_content_hash": "sha256:32f94e14a329ba8c8980887727b0d6bbcd4566233f54499214e7bb7cf55b9393",
+    "source_content_hash": "sha256:ffcd3ee28af6f61d1c37012431cfdb9d86ee15c99e67dcadb6c9ce21299fc79e",
     "md_path": null,
     "course": null,
     "type": null,
     "translated_at": null,
     "model": "skipped_permanent",
-    "skip_reason": "Handwritten own homework solution: עבוד-homework ancestor (עבודות בית) + פתר-solution segment (פתור שלי); signals show handwriting (tokens_per_page 0.5, recognizability 0.0, bytes_per_token 458752). No לתרגם override.",
+    "skip_reason": "Handwritten homework solution (עבוד-homework ancestor + פתר-solution segment 'פתור שלי'): the user's own work. Signals: tokens_per_page 34.4, bytes_per_token ~23.5k, recognizability 0.07.",
     "cost_usd": 0,
     "input_tokens": 0,
     "output_tokens": 0,
-    "source_md5": "789a373cdeb7575fd47fd4d08f8038c0"
+    "source_md5": "29d8c1b52cd99e9f9ccb491771bb5d77"
   },
   {
     "drive_file_id": "1c8VSWYHG4hDUvIkRWFUvndjeKK773iHH",
