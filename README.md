@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/targum-lockup-horizontal-dark.svg">
+    <img src="assets/logo/targum-lockup-horizontal.svg" alt="Targum.ai" width="360">
+  </picture>
+</p>
+
 # Targum.ai
 
 Agentic Hebrew→English translator for university course material. It scans a
